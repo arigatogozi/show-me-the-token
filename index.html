@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Show Me The Token - init</title>
+  </head>
+  <body>
+    <aside>
+      <h1>init 검증</h1>
+      <p>토큰 수는 자기 측정 값입니다 (이 컴퓨터의 Claude Code 대화 기록).</p>
+      <p id="tokens"></p>
+      <label><input type="checkbox" id="public" /> 공개</label>
+      <ul id="checks"></ul>
+    </aside>
+    <main id="hub"></main>
+    <div id="world" hidden>
+      <button id="exit">출구</button>
+      <iframe id="frame" sandbox="allow-scripts" title="세계"></iframe>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>검증용 큐브</title>
+<style>body { margin: 0; overflow: hidden; background: #101020; } #out { position: fixed; top: 16px; left: 16px; color: #fff; font: 20px system-ui; }</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<p id="out">모자 대기 중</p>
+<script type="module">
+import * as THREE from 'three';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+document.body.append(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);
+camera.position.z = 4;
+
+const cube = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshNormalMaterial());
+scene.add(cube);
+
+addEventListener('message', (e) => {
+  if (e.source !== parent || e.data?.type !== 'hat') return;
+  const hat = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.7, 24), new THREE.MeshBasicMaterial({ color: e.data.color }));
+  hat.position.y = 0.85;
+  cube.add(hat);
+  document.getElementById('out').textContent = `모자 받음: ${e.data.color}`;
+  parent.postMessage('received', '*');
+});
+parent.postMessage('ready', '*');
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+renderer.setAnimationLoop((t) => {
+  cube.rotation.set(t / 3000, t / 1500, 0);
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

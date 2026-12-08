@@ -1,0 +1,14 @@
+[
+  {
+    "id": "test-cube",
+    "name": "검증용 큐브",
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "cacheWrite": 0,
+      "cacheRead": 0,
+      "weighted": 0
+    },
+    "html": "<!doctype html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n<title>검증용 큐브</title>\n<style>body { margin: 0; overflow: hidden; background: #101020; } #out { position: fixed; top: 16px; left: 16px; color: #fff; font: 20px system-ui; }</style>\n<script type=\"importmap\">\n{ \"imports\": {\n  \"three\": \"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js\",\n  \"three/addons/\": \"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/\"\n} }\n</script>\n</head>\n<body>\n<p id=\"out\">모자 대기 중</p>\n<script type=\"module\">\nimport * as THREE from 'three';\n\nconst renderer = new THREE.WebGLRenderer({ antialias: true });\nrenderer.setSize(innerWidth, innerHeight);\ndocument.body.append(renderer.domElement);\n\nconst scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);\ncamera.position.z = 4;\n\nconst cube = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshNormalMaterial());\nscene.add(cube);\n\naddEventListener('message', (e) => {\n  if (e.source !== parent || e.data?.type !== 'hat') return;\n  const hat = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.7, 24), new THREE.MeshBasicMaterial({ color: e.data.color }));\n  hat.position.y = 0.85;\n  cube.add(hat);\n  document.getElementById('out').textContent = `모자 받음: ${e.data.color}`;\n  parent.postMessage('received', '*');\n});\nparent.postMessage('ready', '*');\n\naddEventListener('resize', () => {\n  camera.aspect = innerWidth / innerHeight;\n  camera.updateProjectionMatrix();\n  renderer.setSize(innerWidth, innerHeight);\n});\n\nrenderer.setAnimationLoop((t) => {\n  cube.rotation.set(t / 3000, t / 1500, 0);\n  renderer.render(scene, camera);\n});\n</script>\n</body>\n</html>\n"
+  }
+]
