@@ -87,8 +87,7 @@ Node.js `^20.19.0 || >=22.12.0` 필요 (Vite 8 기준).
 
 ## 디펜던시 설치
 ```bash
-npm install three            # OrbitControls, CSS2DRenderer 포함 (three/addons/)
-npm install -D vite
+npm ci   # package-lock.json 버전 그대로 설치 (three 0.187.0 고정, 세계의 CDN 버전과 같아야 함)
 ```
 
 ## 실행
