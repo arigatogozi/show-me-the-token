@@ -51,11 +51,16 @@ $('exit').onclick = () => {
   $('frame').srcdoc = '';
 };
 
+let roundTripChecked = false;
+
 // sandbox iframe은 origin이 'null'이라 targetOrigin은 '*', 발신자는 source로 확인한다.
 addEventListener('message', (e) => {
   if (e.source !== $('frame').contentWindow) return;
   if (e.data === 'ready') e.source.postMessage({ type: 'hat', color: '#ffcc00' }, '*');
-  if (e.data === 'received') check('iframe sandbox + postMessage 왕복');
+  if (e.data === 'received' && !roundTripChecked) {
+    roundTripChecked = true;
+    check('iframe sandbox + postMessage 왕복');
+  }
 });
 
 addEventListener('resize', () => {
