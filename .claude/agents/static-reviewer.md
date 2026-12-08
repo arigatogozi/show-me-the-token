@@ -9,7 +9,7 @@ tools: Read, Grep, Glob, Bash
 ## 확인 항목
 - 기존 코드와 스타일이 일치하는가: 이름, 들여쓰기, 따옴표, 세미콜론, 주석 언어, 파일 배치.
 - CLAUDE.md 제약: API 키, 서버, 범위 밖 기능이 없는가.
-- 세계 파일은 worlds/CLAUDE.md 규칙을 지키는가.
+- public/worlds/의 세계 파일은 ~/ai-space-creators/CLAUDE.md 규칙을 지키는가.
 - 요청하지 않은 기능, 불필요한 추상화, task와 무관한 변경, 죽은 코드가 없는가.
 - 명백한 버그: 처리되지 않은 비동기, postMessage 발신자 미확인, sandbox 완화.
 

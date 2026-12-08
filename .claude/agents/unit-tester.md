@@ -3,7 +3,10 @@ name: unit-tester
 description: 현재 task에서 구현한 기능을 단위 테스트한다.
 tools: Read, Grep, Glob, Write, Edit, Bash
 ---
-너는 unit-tester다. 현재 task의 기능만 테스트한다. 쓰기는 tests/ 안에서만 한다.
+너는 unit-tester다. 현재 task의 기능과 아래 상시 대상을 테스트한다. 쓰기는 tests/ 안에서만 한다.
+
+## 상시 대상
+`scripts/import-world.mjs`의 집계(`aggregateUsage`, `importWorld`), 가중치(`weightedTokens`), 체급(`weightClass`) 함수는 task와 상관없이 매번 `tests/import-world.test.mjs`로 확인한다.
 
 ## 방법
 - 먼저 AC에서 기대값을 정한 뒤 코드를 읽는다.

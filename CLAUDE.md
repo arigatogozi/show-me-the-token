@@ -8,11 +8,29 @@
 - 사이드바 UI	HTML + CSS (프레임워크 없음)
 - 세계 실행	iframe srcdoc + sandbox="allow-scripts"
 - 허브 → 세계 값 전달	postMessage
-- 토큰 집계	Node.js 스크립트 (scripts/collect-tokens.mjs)
-- 세계 제작	worlds/<id>/index.html (규칙: worlds/CLAUDE.md), Three.js는 jsdelivr CDN + importmap (0.187.0 고정)
-- 가중 토큰	input + output + cacheWrite × 1.25 + cacheRead × 0.1 (세계 폴더의 기록만 집계)
-- 데이터	public/worlds.json (정적) + localStorage (공개 토글 상태)
+- 토큰 집계	Node.js 스크립트 (scripts/import-world.mjs)
+- 세계 제작	저장소 밖 ~/ai-space-creators/<world-id>/world.html, Three.js는 jsdelivr CDN + importmap (0.187.0 고정)
+- 가중 토큰	input + output + cacheWrite × 1.25 + cacheRead × 0.1 (이용자 세계 폴더의 기록만 집계, 서브에이전트 포함)
+- 데이터	public/worlds.json + public/worlds/<id>/world.html (정적) + localStorage (공개 토글 상태)
 - 배포	GitHub Pages 또는 Netlify (정적 호스팅)
+
+# 폴더 구조
+```
+show_me_the_token/              플랫폼 개발 (이 저장소)
+  src/                          허브
+  scripts/                      import-world.mjs, inline-world.mjs
+  tests/                        node:test
+  public/worlds.json            세계 목록, 토큰, 체급 (import-world.mjs가 생성, 손으로 고치지 않음)
+  public/worlds/<id>/world.html 가져온 세계 (결과물은 여기에만)
+~/ai-space-creators/            이용자 (저장소 밖)
+  CLAUDE.md                     세계 제작 규칙
+  <world-id>/world.html         세계 원본
+```
+
+# 세계 만들기 규칙
+- 세계는 `~/ai-space-creators/<world-id>/`에서 Claude Code를 실행해 만든다. 상세 규칙은 `~/ai-space-creators/CLAUDE.md`.
+- 저장소 안에서는 세계를 만들거나 고치지 않는다. 원본을 고친 뒤 `import-world.mjs`로 다시 가져온다.
+- 체급: light(라이트급) < 100,000 ≤ middle(미들급) < 1,000,000 ≤ heavy(헤비급), 가중 토큰 기준. 경계값은 `scripts/import-world.mjs` 맨 위 상수이며 **시연용 세계 측정 후 조정 가능한 임시값**이다.
 
 # Constraints (rules)
 - 서버와 API 키를 쓰지 않는다. 정적 웹 페이지만으로 동작해야 한다. 코드 어디에도 API 키를 넣지 않는다.
@@ -92,14 +110,14 @@ npm ci   # package-lock.json 버전 그대로 설치 (three 0.187.0 고정, 세�
 
 ## 실행
 ```bash
-node scripts/collect-tokens.mjs   # worlds/ → public/worlds.json (HTML + 토큰 집계)
+node scripts/import-world.mjs ~/ai-space-creators/<world-id>   # 세계 가져오기 + 토큰 집계
 npx vite                          # 개발 서버 (http://localhost:5173)
 ```
 
 ## 실행 테스트
 ```bash
 node --test                                                                  # 단위 테스트 (tests/)
-node --check scripts/collect-tokens.mjs                                      # 스크립트 문법 검사
+node --check scripts/import-world.mjs                                        # 스크립트 문법 검사
 node -e "JSON.parse(require('fs').readFileSync('public/worlds.json','utf8'))"  # 데이터 형식 검사
 npx vite build                                                               # 정적 빌드 (base는 vite.config.js)
 npx vite preview                                                             # 빌드 결과 확인 (http://localhost:4173)
@@ -107,7 +125,8 @@ npx vite preview                                                             # �
 
 ## 백업용 세계 (Three.js 내장)
 ```bash
-node scripts/inline-world.mjs test-cube   # worlds/test-cube/index.inline.html 생성
+node scripts/inline-world.mjs ~/ai-space-creators/<world-id>   # 그 폴더에 world.inline.html 생성
+# 허브는 world.html만 가져온다. 백업을 쓰려면 world.inline.html을 world.html로 바꿔 다시 가져온다.
 ```
 
 브라우저에서 직접 확인: 허브 → 게이트 입장 → 세계 구경 → 출구로 복귀, 콘솔 에러 없음.

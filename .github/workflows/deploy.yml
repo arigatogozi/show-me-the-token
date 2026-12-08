@@ -27,7 +27,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      # 토큰 집계는 로컬 기록이 필요하므로 CI에서 실행하지 않는다. 커밋된 public/worlds.json을 쓴다.
+      # 토큰 집계는 로컬 기록이 필요하므로 CI에서 실행하지 않는다. 커밋된 public/worlds.json과 public/worlds/를 쓴다.
       - run: npx vite build
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

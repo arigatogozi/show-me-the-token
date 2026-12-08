@@ -6,8 +6,11 @@ import './style.css';
 const $ = (id) => document.getElementById(id);
 const check = (text) => $('checks').append(Object.assign(document.createElement('li'), { textContent: `✅ ${text}` }));
 
-const [world] = await (await fetch(`${import.meta.env.BASE_URL}worlds.json`)).json();
-$('tokens').textContent = `${world.name}: ${world.tokens.weighted.toLocaleString()} 가중 토큰`;
+const load = (path) => fetch(`${import.meta.env.BASE_URL}${path}`);
+const [world] = await (await load('worlds.json')).json();
+const worldHtml = await (await load(`worlds/${world.id}/world.html`)).text();
+const className = { light: '라이트급', middle: '미들급', heavy: '헤비급' }[world.class];
+$('tokens').textContent = `${world.name}: ${className} (${world.tokens.weighted.toLocaleString()} 가중 토큰)`;
 check('worlds.json');
 
 $('public').checked = localStorage.getItem('public') === 'true';
@@ -35,13 +38,13 @@ check('OrbitControls');
 const gate = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.15, 16, 64), new THREE.MeshNormalMaterial());
 scene.add(gate);
 
-const button = Object.assign(document.createElement('button'), { className: 'gate-label', textContent: `${world.name} 입장` });
+const button = Object.assign(document.createElement('button'), { className: 'gate-label', textContent: `[${className}] ${world.name} 입장` });
 gate.add(new CSS2DObject(button));
 check('CSS2DRenderer');
 
 button.onclick = () => {
   $('world').hidden = false;
-  $('frame').srcdoc = world.html;
+  $('frame').srcdoc = worldHtml;
 };
 $('exit').onclick = () => {
   $('world').hidden = true;
