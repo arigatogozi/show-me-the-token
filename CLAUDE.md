@@ -98,6 +98,7 @@ npx vite                          # 개발 서버 (http://localhost:5173)
 
 ## 실행 테스트
 ```bash
+node --test                                                                  # 단위 테스트 (tests/)
 node --check scripts/collect-tokens.mjs                                      # 스크립트 문법 검사
 node -e "JSON.parse(require('fs').readFileSync('public/worlds.json','utf8'))"  # 데이터 형식 검사
 npx vite build                                                               # 정적 빌드 (base는 vite.config.js)
@@ -111,3 +112,5 @@ node scripts/inline-world.mjs test-cube   # worlds/test-cube/index.inline.html �
 
 브라우저에서 직접 확인: 허브 → 게이트 입장 → 세계 구경 → 출구로 복귀, 콘솔 에러 없음.
 
+# Agents
+기능 개발은 `/harness <요구사항>`으로 한다: planner → generator → static-reviewer, unit-tester, e2e-tester (.claude/agents/).
